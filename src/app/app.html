@@ -1,0 +1,71 @@
+<main class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>{{ title() }}</h1>
+    <div class="header-accent"></div>
+  </header>
+
+  <section class="data-region">
+    <div class="section-meta">
+      <h2>Primary Directory</h2>
+      <p>Core system identity records</p>
+    </div>
+    
+    <div class="glass-card">
+      <table class="executive-grid">
+        <thead>
+          <tr>
+            <th class="col-id">UID</th>
+            <th>Identity</th>
+            <th>Alias</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of httpusers; track user.id) {
+            <tr>
+              <td class="col-id">#{{ user.id }}</td>
+              <td class="font-bold">{{ user.name }}</td>
+              <td><span class="badge-alias">@{{ user.username }}</span></td>
+              <td class="text-lowlight">{{ user.email }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="data-region">
+    <div class="section-meta">
+      <h2>Project Objectives</h2>
+      <p>Real-time lifecycle tracking</p>
+    </div>
+
+    <div class="glass-card">
+      <table class="executive-grid">
+        <thead>
+          <tr>
+            <th class="col-id">Reference</th>
+            <th>Action Item</th>
+            <th class="text-right">Flow State</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (task of tasks; track task.id) {
+            <tr>
+              <td class="col-id">{{ task.id }}</td>
+              <td>{{ task.title }}</td>
+              <td class="text-right">
+                <div class="pill-container" [class.is-complete]="task.completed">
+                  <span class="pill-indicator"></span>
+                  {{ task.completed ? 'Finalized' : 'In Progress' }}
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<router-outlet />
